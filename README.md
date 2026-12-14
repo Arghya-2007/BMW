@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BMW M: The Art of Motion
 
-## Getting Started
+An independent editorial concept experience for the BMW M4 Competition, built with Next.js, React, Tailwind CSS, GSAP, and locally hosted fonts and media.
 
-First, run the development server:
+## Requirements
+
+- Node.js 24.x
+- npm
+
+## Local development
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>. The local development server uses `http://localhost:3000` as its metadata origin unless `NEXT_PUBLIC_SITE_URL` is set.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The production origin is `https://bmw.devarghya.in`. Set `NEXT_PUBLIC_SITE_URL` to this value in the Vercel project's **Production** environment. Copy `.env.example` to `.env.local` for local production builds.
 
-## Learn More
+```bash
+npm run check
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+The production server listens on port 3000 by default. Set `PORT` if the hosting platform assigns a different port. Vercel preview deployments use their generated `VERCEL_URL` and are marked `noindex`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project is configured for Vercel with Node.js 24.x. Vercel detects Next.js and the standard `npm run build` command automatically ([build settings](https://vercel.com/docs/builds/configure-a-build)). Add `bmw.devarghya.in` under the Vercel project's **Settings → Domains**, then apply the DNS records Vercel shows for that subdomain ([custom domain setup](https://vercel.com/docs/domains/set-up-custom-domain)). Set `NEXT_PUBLIC_SITE_URL=https://bmw.devarghya.in` in the **Production** environment and redeploy. Vercel provisions HTTPS after it verifies the domain's DNS records.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+GitHub Actions runs linting, TypeScript checks, and a production build on pushes to `main`/`master` and on pull requests.

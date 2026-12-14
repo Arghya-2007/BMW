@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const barlowCondensed = localFont({
@@ -48,10 +49,13 @@ const plexMono = localFont({
   display: "swap",
 });
 
+const isVercelPreview = process.env.VERCEL_ENV === "preview";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-  ),
+  metadataBase: getSiteUrl(),
+  alternates: {
+    canonical: "/",
+  },
   title: "BMW M — The Art of Performance | M4 Competition",
   description:
     "An editorial automotive concept experience exploring the precision, aerodynamics, and twin-turbo engineering of the BMW M4 Competition (G82 LCI).",
@@ -68,6 +72,7 @@ export const metadata: Metadata = {
     description:
       "Born from motorsport. Engineered for the road. Designed to move beyond limits.",
     type: "website",
+    siteName: "BMW M — The Art of Performance",
     images: [
       {
         url: "/images/m4-hero-poster.webp",
@@ -76,6 +81,17 @@ export const metadata: Metadata = {
         alt: "Frozen Dark Grey BMW M4 Competition in Carbon Black studio light",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BMW M — The Art of Performance | M4 Competition",
+    description:
+      "Born from motorsport. Engineered for the road. Designed to move beyond limits.",
+    images: ["/images/m4-hero-poster.webp"],
+  },
+  robots: {
+    index: !isVercelPreview,
+    follow: !isVercelPreview,
   },
 };
 
